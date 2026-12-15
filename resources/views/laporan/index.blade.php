@@ -3,8 +3,12 @@
 @section('title', 'Daftar Laporan')
 
 @section('content')
+    @php
+        $adaFilter = $keyword !== '' || $categoryId || $kondisi;
+    @endphp
+
     <h2>Daftar Laporan Kampus</h2>
-    <p class="subtitle">Data laporan disimpan sementara di session (tanpa database).</p>
+    <p class="subtitle">Data laporan tersimpan di database.</p>
 
     {{-- Rekap singkat --}}
     <div class="stats">
@@ -14,12 +18,27 @@
     </div>
 
     <div class="card">
-        {{-- Pencarian sederhana + tombol tambah --}}
+        {{-- Pencarian + filter + tombol tambah --}}
         <div class="toolbar">
-            <form action="{{ route('laporan.index') }}" method="GET">
+            <form action="{{ route('laporan.index') }}" method="GET" class="filters">
                 <input type="text" name="q" value="{{ $keyword }}" placeholder="Cari kode, nama, kategori, lokasi...">
+
+                <select name="category_id">
+                    <option value="">-- Semua kategori --</option>
+                    @foreach ($categories as $cat)
+                        <option value="{{ $cat->id }}" @selected((string) $categoryId === (string) $cat->id)>{{ $cat->name }}</option>
+                    @endforeach
+                </select>
+
+                <select name="kondisi">
+                    <option value="">-- Semua kondisi --</option>
+                    @foreach ($kondisiList as $k)
+                        <option value="{{ $k }}" @selected($kondisi === $k)>{{ ucfirst($k) }}</option>
+                    @endforeach
+                </select>
+
                 <button type="submit" class="btn btn-outline">Cari</button>
-                @if ($keyword !== '')
+                @if ($adaFilter)
                     <a href="{{ route('laporan.index') }}" class="btn btn-outline">Reset</a>
                 @endif
             </form>
@@ -28,8 +47,8 @@
 
         @if ($daftarLaporan->isEmpty())
             <div class="empty">
-                @if ($keyword !== '')
-                    Tidak ada laporan yang cocok dengan pencarian "{{ $keyword }}".
+                @if ($adaFilter)
+                    Tidak ada laporan yang sesuai dengan pencarian atau filter yang dipilih.
                 @else
                     Belum ada data laporan. Klik tombol <strong>Tambah Laporan</strong> untuk membuat yang pertama.
                 @endif
@@ -77,6 +96,14 @@
                     </tbody>
                 </table>
             </div>
+
+            <p class="result-info">
+                Menampilkan {{ $daftarLaporan->firstItem() }}-{{ $daftarLaporan->lastItem() }}
+                dari {{ $daftarLaporan->total() }} laporan
+            </p>
+
+            {{-- Link halaman; parameter filter otomatis ikut karena withQueryString() di controller --}}
+            {{ $daftarLaporan->links() }}
         @endif
     </div>
 @endsection

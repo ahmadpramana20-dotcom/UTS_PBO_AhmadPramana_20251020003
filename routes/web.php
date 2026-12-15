@@ -2,7 +2,7 @@
 
 use App\Http\Controllers\LaporanController;
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\CategoryController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes - UTS PBO (Studi kasus: Pelaporan Masalah Kampus)
@@ -14,6 +14,8 @@ use Illuminate\Support\Facades\Route;
 
 // Halaman awal diarahkan ke daftar laporan
 Route::redirect('/', '/laporan');
+
+Route::resource('categories', CategoryController::class)->only(['index', 'destroy']);
 
 // 1. Daftar laporan
 Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');

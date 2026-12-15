@@ -92,6 +92,17 @@
         dl.detail dd { margin: 0; font-weight: 600; }
         .empty { text-align: center; color: var(--muted); padding: 32px 12px; }
 
+                /* Filter & pagination */
+                .toolbar form.filters { flex-wrap: wrap; align-items: center; }
+        .filters input[type=text] { width: 260px; }
+        .filters select { width: auto; }
+        .result-info { color: var(--muted); font-size: .85rem; margin: 12px 0 0; }
+        .pagination { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; list-style: none; padding: 0; margin: 16px 0 0; }
+        .page-link { display: block; padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--teal); font-size: .85rem; }
+        a.page-link:hover { background: #f0fdfa; text-decoration: none; }
+        .page-item.active .page-link { background: var(--teal); border-color: var(--teal); color: #fff; }
+        .page-item.disabled .page-link { background: #f8fafc; color: #94a3b8; }
+
         /* Footer */
         .site-footer { background: #fff; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
         .site-footer .inner { padding-top: 14px; padding-bottom: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
@@ -112,6 +123,7 @@
         <div class="inner">
             <a href="{{ route('laporan.index') }}" class="{{ request()->routeIs('laporan.index') ? 'active' : '' }}">Daftar Laporan</a>
             <a href="{{ route('laporan.create') }}" class="{{ request()->routeIs('laporan.create') ? 'active' : '' }}">Tambah Laporan</a>
+            <a href="{{ route('categories.index') }}" class="{{ request()->routeIs('categories.*') ? 'active' : '' }}">Kategori</a>
         </div>
     </nav>
 
